@@ -1,11 +1,64 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
+.contour  {
+  transition: fill .1s linear;
+}
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
+.core  {
+  transition: fill .3s linear .03s;
+}
 
-*/
+.main-body  {
+  transition: fill .3s linear;
+}
+
+.sparks  {
+  opacity: 0;
+}
+
+.card__icon-button:hover .core, .card__icon-button:hover .main-body  {
+  fill: var(--ink);
+}
+
+.card__icon-button:hover .core, .like-icon.is-liked .core  {
+  transition-delay: 0s;
+}
+
+.card__icon-button:hover .main-body, .like-icon.is-liked .main-body  {
+  transition-delay: .05s;
+}
+
+.card__icon-button:active .core, .card__icon-button:active .main-body, .card__icon-button .is-liked .core, .card__icon-button .is-liked .main-body, .like-icon.is-liked .contour  {
+  fill: var(--love);
+}
+
+.like-icon.is-liked .contour  {
+  transition: fill .3s linear .06s;
+}
+
+.is-liked .heart  {
+  transform-origin: center;
+  animation: heartbeat .3s ease-in .1s;
+}
+
+.is-liked .sparks  {
+  animation: flash .3s ease-in .3s;
+}
+
+@keyframes heartbeat {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes flash {
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
